@@ -13,9 +13,9 @@ def embed(name, mime):
     return f"data:{mime};base64,{data}"
 
 html = re.sub(r'<link rel="preload" [^>]+>', "", read("index.html"))
-for css in ["deck.css", "mobile.css"]:
+for css in ["deck.css", "mobile.css", "dashboard.css"]:
     html = html.replace(f'<link rel="stylesheet" href="{css}">', "<style>\n" + read(css) + "\n</style>")
-for script in ["deck.js", "motion.js"]:
+for script in ["deck.js", "board-views.js", "dashboard.js", "motion.js"]:
     html = html.replace(f'<script src="{script}"></script>', "<script>\n" + read(script) + "\n</script>")
 html = html.replace("wafer.webp", embed("wafer.webp","image/webp"))
 html = html.replace("fonts/PretendardVariable.woff2", embed("fonts/PretendardVariable.woff2","font/woff2"))

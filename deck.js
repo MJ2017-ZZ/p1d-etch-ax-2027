@@ -3,31 +3,11 @@ const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAl
 const slides=all('section'), modal=$('dialog'), count=slides.length;
 const two=n=>String(n).padStart(2,'0');
 let page=-1, still=matchMedia('(prefers-reduced-motion: reduce)').matches, frame, started;
-const quarters=[
-  ['선정 기준','업무 빈도와 건당 시간을 조사해 절감 효과가 큰 과제부터 선정합니다.'],
-  ['검증 기준','같은 업무를 수작업과 자동화로 처리해 결과와 소요 시간을 비교합니다.'],
-  ['적용 기준','담당자가 예외 상황을 확인한 뒤 분임조별로 적용 범위를 넓힙니다.'],
-  ['점검 기준','선정 과제 중 완료한 비율을 집계하고, 남은 과제의 원인과 후속 일정을 정합니다.']
-];
-function quarter(i){
-  all('.road button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
-  $('.detail b').textContent=quarters[i][0];
-  $('.detail p').textContent=quarters[i][1];
-  if(!still) $('.detail').animate([{opacity:.35,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:320});
+function phase(id){
+  all('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.phase===id));
+  all('.job').forEach(row=>row.classList.toggle('dim',!!id&&!row.dataset.overlap.includes(id)));
 }
-all('.road button').forEach((b,i)=>b.onclick=()=>quarter(i));
-function metric(i){
-  const [title,auto,total,unit,labels,formula]=i?
-    ['공수 자동화율',40,100,'시간',['자동','수작업'],'자동화 공수 ÷ 전체 업무 공수 × 100']:
-    ['선정 과제 완료율',6,10,'건',['완료','미완료'],'자동화 완료 과제 수 ÷ 선정 과제 수 × 100'];
-  all('.tabs button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
-  $('#mTitle').textContent=title;
-  $('#rate').textContent=Math.round(100*auto/total)+'%';
-  $('#blocks').innerHTML=Array.from({length:10},(_,k)=>'<i class="'+(k<10*auto/total?'lit':'')+'" style="animation-delay:'+k*54+'ms"></i>').join('');
-  all('.legend span').forEach((s,k)=>s.textContent=labels[k]+' '+(k?total-auto:auto)+unit);
-  $('#formula').textContent=formula;
-}
-all('.tabs button').forEach((b,i)=>b.onclick=()=>metric(i));
+all('[data-phase]').forEach(b=>b.onclick=()=>phase(b.getAttribute('aria-pressed')==='true'?null:b.dataset.phase));
 slides.forEach((s,i)=>{
   const title=two(i+1)+' '+s.dataset.label;
   for(const root of [$('#rail'),$('#toc')]){
@@ -55,8 +35,8 @@ function go(n,save=true){
   $('#next').title=n===count-1?'처음으로':'다음 장 (→)';
   $('#next').setAttribute('aria-label',n===count-1?'처음으로':'다음 장');
   $('#live').textContent=(n+1)+' / '+count+' '+slides[n].dataset.label;
-  if(n===4)quarter(0);
-  if(n===5)metric(0);
+  if(n===4)phase(null);
+  showDashboard(n);
   play();
 }
 const fromURL=()=>go(Math.max(0,Math.min(count-1,(parseInt(location.hash.slice(1),10)||1)-1)),false);
@@ -85,7 +65,7 @@ function motion(){
   $('#motion').title=label+' (M)';
   $('#motion').setAttribute('aria-label',label);
 }
-$('#motion').onclick=()=>{still=!still;motion();play()};
+$('#motion').onclick=()=>{still=!still;motion();play();motionChanged()};
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   const k=e.key.toLowerCase();
@@ -98,6 +78,7 @@ document.addEventListener('keydown',e=>{
     if(k==='home')go(0);else if(k==='end')go(count-1);
     else go(page+(['arrowleft','arrowup','pageup'].includes(k)?-1:1));
   }
+  if(k==='r'&&page===5&&!e.repeat)toggleRun();
   if(k==='f')full();
   if(k==='m')$('#motion').click();
 });
