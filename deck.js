@@ -105,9 +105,9 @@ function sky(t){
   pen.clearRect(0,0,1672,941);pen.globalCompositeOperation='lighter';
   for(const [x,y,r,p] of dust){
     pen.globalAlpha=(.55+.45*Math.sin(t*1.6+p))*Math.min(x/830,1);
-    light(x+Math.sin(t*.45+p)*20,y+Math.cos(t*.36+p)*27,r*2.4,'#89bfff');
+    light(x+Math.sin(t*.45+p)*20,y+Math.cos(t*.36+p)*27,r*2.4,'#138d7d');
   }
-  pen.globalAlpha=.62+.25*Math.cos(t*2.4);light(1452,90,68,'#5bbfff');
+  pen.globalAlpha=.62+.25*Math.cos(t*2.4);light(1452,90,68,'#0ea392');
   pen.globalAlpha=.65;
   const paths=[
     [485,769,806,881,1510,739,1695,437],
@@ -122,15 +122,15 @@ function sky(t){
     const k=(t*.17+j*.36)%1;
     if(j===2&&k>.53)return;
     const a=point(k);
-    pen.lineWidth=1.5;
+    pen.lineWidth=1.95;
     for(let m=0;m<36;m++){
       const z=k-m*.008;if(z<0)break;
-      pen.strokeStyle=j===0?'#ab86ff':'#57caff';
+      pen.strokeStyle=j===0?'#058868':'#00998a';
       pen.globalAlpha=(1-m/36)*Math.min(1,k*7,(1-k)*9,j===2?(.53-k)*14:1);
       pen.beginPath();pen.moveTo(...point(z));pen.lineTo(...point(z-.008));pen.stroke();
     }
     pen.globalAlpha=Math.min(.88,k*7,(1-k)*9,j===2?(.53-k)*14:1);
-    light(...a,16,j===0?'#b497ff':'#63caff');light(...a,6,'white');
+    light(...a,16,j===0?'#18be8a':'#00bfa0');light(...a,6,'white');
   });
   pen.globalAlpha=1;
 }

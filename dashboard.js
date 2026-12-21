@@ -5,6 +5,8 @@ const parts=all('#wafer .die').sort((a,b)=>radius(a)-radius(b));
 function radius(el){return Math.hypot(+el.getAttribute('x')-290,+el.getAttribute('y')-290)}
 const glyphs=['01110 10001 10011 10101 11001 10001 01110','00100 01100 00100 00100 00100 00100 01110','01110 10001 00001 00010 00100 01000 11111','11110 00001 00001 01110 00001 00001 11110','00010 00110 01010 10010 11111 00010 00010','11111 10000 10000 11110 00001 00001 11110','01110 10000 10000 11110 10001 10001 01110','11111 00001 00010 00100 01000 01000 01000','01110 10001 10001 01110 10001 10001 01110','01110 10001 10001 01111 00001 00001 01110','11001 11001 00010 00100 01000 10011 10011'];
 const times=[[10,5,8,3,15,30,20,25,40],[6,12,8,15]];
+const receiptSpeed=1.4;
+panel.style.setProperty('--receipt-speed',receiptSpeed);
 let selected=0,running=false,done=false,loaded=false,clockId,progress=0,turn=0,lit=0,leaves=[],routes=[],batches=[],tween;
 function setSkin(name){
   $('#deck').dataset.skin=name;
@@ -28,7 +30,7 @@ function paint(value){
 }
 function flash(el,delay=0){
   if(!el||still)return;
-  el.classList.remove('flash');void el.getBoundingClientRect();el.style.animationDelay=delay+'ms';el.classList.add('flash');
+  el.classList.remove('flash');void el.getBoundingClientRect();el.style.animationDelay=(delay/receiptSpeed)+'ms';el.classList.add('flash');
 }
 const fmt=min=>[Math.floor(min/60)?Math.floor(min/60)+'시간':'',min%60?min%60+'분':''].filter(Boolean).join(' ')||'0분';
 function wires(){
@@ -109,21 +111,21 @@ function advance(){
   else{
     const t=performance.now();
     function step(now){
-      const f=Math.min(1,Math.max(0,(now-t-240)/550));
+      const f=Math.min(1,Math.max(0,((now-t)*receiptSpeed-240)/550));
       const v=Math.round(start+4*f);
       if(v!==Number(wafer.dataset.progress)){paint(v);wafer.dataset.progress=v}
       if(f<1)tween=requestAnimationFrame(step);
     }
     tween=requestAnimationFrame(step);
   }
-  clockId=setTimeout(advance,1080);
+  clockId=setTimeout(advance,1080/receiptSpeed);
 }
 function setRunning(on){
   clearTimeout(clockId);running=on;
   runButton.querySelector('span').textContent=done?'다시 시연':running?'수신 일시 정지':'수신 시작';
   runButton.title=runButton.textContent+' (R)';
   panel.classList.toggle('listening',on);
-  if(on)clockId=setTimeout(advance,turn?420:1050);
+  if(on)clockId=setTimeout(advance,(turn?420:1050)/receiptSpeed);
   else {cancelAnimationFrame(tween);paint(progress);wafer.dataset.progress=progress}
 }
 function toggleRun(){if(done){resetDemo();if(!running)setRunning(true)}else setRunning(!running)}
