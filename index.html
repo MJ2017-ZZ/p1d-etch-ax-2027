@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#020417">
+<title>2027 P1D ETCH AX 업무 진행 계획</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="wafer.webp" as="image">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="mobile.css"></head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="ice" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#62edff"/><stop offset=".5" stop-color="#568aff"/><stop offset="1" stop-color="#ad7bff"/></linearGradient>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.2 7"/></symbol>
+</defs></svg>
+<div id="deck" data-page="0">
+<div class="ambient"></div>
+<div class="art" aria-hidden="true"><img src="wafer.webp" alt=""><canvas id="orbit"></canvas></div>
+<header>
+<button class="brand" data-go="0" aria-label="표지로 돌아가기">
+<svg viewBox="0 0 42 38" aria-hidden="true"><g fill="url(#ice)"><path d="M0 29 16.5 3h9L9 29zM13 29 29.5 3h9L22 29zM27 29l7-11 7 11z"/></g></svg>
+P1D ETCH</button>
+<div class="tools">
+<button id="motion" title="애니메이션 일시 정지 (M)" aria-label="애니메이션 일시 정지"><i></i><i></i><i></i><i></i><i></i></button>
+<button id="full" title="전체 화면 (F)" aria-label="전체 화면"><svg><use href="#expand"/></svg></button>
+<button id="contents" title="목차 (C)" aria-haspopup="dialog"><svg><use href="#menu"/></svg>목차</button>
+</div>
+</header>
+<main>
+<section class="cover active" data-label="표지">
+<div class="intro">
+<h1><span class="year">2027</span><span class="english">P1D ETCH AX</span><span class="korean">업무 진행 계획</span></h1>
+<button class="start" data-go="1">발표 시작<svg><use href="#arr"/></svg></button>
+</div>
+</section>
+<section class="split goal" data-label="2027년 목표" hidden>
+<div class="copy">
+<p class="chapter"><b>01</b>2027년 목표</p>
+<h2>P1D 수작업 중<br>선정한 과제의<br><em>60% 자동화</em></h2>
+<p class="lead">자동화를 완료한 과제 수를<br>전체 선정 과제 수로 나눠 완료율을 계산합니다.</p>
+</div>
+<div class="target visual">
+<canvas id="chips" width="900" height="900" aria-hidden="true"></canvas>
+</div>
+</section>
+<section class="split example" data-label="AS ONCALL 품의 자동화" hidden>
+<div class="copy">
+<p class="chapter"><b>02</b>자동화 사례 <small>1 / 2</small></p>
+<h2>AS ONCALL 발의 및<br>사전·정산 품의 자동화</h2>
+<div class="compare">
+<div><span>자동화 전</span><strong>5시간</strong></div>
+<svg><use href="#arr"/></svg>
+<div><span>자동화 후</span><strong>1시간</strong></div>
+</div>
+<p class="saving">발의부터 정산까지 <b>4시간 절감</b></p>
+</div>
+<div class="visual gauge" data-from="300" data-to="60"></div>
+</section>
+<section class="split example second" data-label="Shift Backup 자동화" hidden>
+<div class="copy">
+<p class="chapter"><b>02</b>자동화 사례 <small>2 / 2</small></p>
+<h2>Shift Backup<br>자동화</h2>
+<div class="compare">
+<div><span>자동화 전</span><strong>72분</strong></div>
+<svg><use href="#arr"/></svg>
+<div><span>자동화 후</span><strong>3분</strong></div>
+</div>
+<p class="saving">Shift Backup 소요 시간 <b>69분 절감</b></p>
+</div>
+<div class="visual gauge" data-from="72" data-to="3"></div>
+</section>
+<section class="plan" data-label="분기별 추진 계획" hidden>
+<p class="chapter"><b>03</b>추진 계획 <small>일정안</small></p>
+<h2>과제 선정부터 현장 적용까지</h2>
+<div class="road">
+<button aria-pressed="true"><b>1분기</b><i></i><strong>과제 선정</strong><span>반복 업무와 소요 시간 조사</span></button>
+<button aria-pressed="false"><b>2분기</b><i></i><strong>개발·검증</strong><span>우선 과제 시범 자동화</span></button>
+<button aria-pressed="false"><b>3분기</b><i></i><strong>현장 적용</strong><span>사용자 검증과 적용 범위 확대</span></button>
+<button aria-pressed="false"><b>4분기</b><i></i><strong>성과 점검</strong><span>60% 목표 달성 여부 확인</span></button>
+</div>
+<div class="detail" aria-live="polite"><b></b><p></p></div>
+</section>
+<section class="split manage" data-label="BU Dashboard 자동화율 관리" hidden>
+<div class="copy">
+<p class="chapter"><b>04</b>자동화율 관리</p>
+<h2>BU Dashboard로<br>자동화 효과를<br>매월 점검합니다</h2>
+<p class="lead">선정 과제의 완료율과 함께<br>분임조별 공수 자동화율과 절감 시간을 확인해<br>다음 자동화 과제를 선정합니다.</p>
+</div>
+<div class="dash visual">
+<div class="dashHead"><b>BU Dashboard</b><small>산정 예시</small></div>
+<div class="tabs"><button aria-pressed="true">선정 과제</button><button aria-pressed="false">업무 공수</button></div>
+<div class="metric" aria-live="polite">
+<p id="mTitle"></p><strong id="rate"></strong>
+<div id="blocks"></div>
+<div class="legend"><span></span><span></span></div>
+<p id="formula"></p></div>
+</div>
+</section>
+</main>
+<footer>
+<div class="pages"><b id="now">01</b><span>/</span>06</div>
+<nav id="rail" aria-label="슬라이드 선택"></nav>
+<div class="arrows">
+<button id="back" title="이전 장 (←)" aria-label="이전 장" disabled><svg><use href="#arr"/></svg></button>
+<button id="next" title="다음 장 (→)" aria-label="다음 장"><svg><use href="#arr"/></svg></button>
+</div>
+</footer>
+</div>
+<dialog aria-labelledby="tocTitle"><div class="dialogHead"><h2 id="tocTitle">목차</h2><button id="dismiss" aria-label="닫기"><svg><use href="#close"/></svg></button></div><nav id="toc"></nav></dialog>
+<div id="live" aria-live="polite"></div>
+<script src="deck.js"></script>
+<script src="motion.js"></script></body></html>
