@@ -4,10 +4,10 @@ const panel=$('.bu'), board=$('#real-map'), runButton=$('.send-event'), wafer=$(
 const parts=all('#wafer .die').sort((a,b)=>radius(a)-radius(b));
 function radius(el){return Math.hypot(+el.getAttribute('x')-290,+el.getAttribute('y')-290)}
 const glyphs=['01110 10001 10011 10101 11001 10001 01110','00100 01100 00100 00100 00100 00100 01110','01110 10001 00001 00010 00100 01000 11111','11110 00001 00001 01110 00001 00001 11110','00010 00110 01010 10010 11111 00010 00010','11111 10000 10000 11110 00001 00001 11110','01110 10000 10000 11110 10001 10001 01110','11111 00001 00010 00100 01000 01000 01000','01110 10001 10001 01110 10001 10001 01110','01110 10001 10001 01111 00001 00001 01110','11001 11001 00010 00100 01000 10011 10011'];
-const times=[[10,5,8,3,15,30,20,25,40],[6,12,8,15]];
+const times=[10,5,8,3,15,30,20,25,40];
 const receiptSpeed=1.4;
 panel.style.setProperty('--receipt-speed',receiptSpeed);
-let selected=0,running=false,done=false,loaded=false,clockId,progress=0,turn=0,lit=0,leaves=[],routes=[],batches=[],tween;
+let running=false,done=false,loaded=false,clockId,progress=0,turn=0,lit=0,leaves=[],routes=[],batches=[],tween;
 function paint(value){
   wafer.dataset.progress=value;
   const n=Math.round(parts.length*value/100);
@@ -73,20 +73,17 @@ function resetDemo(){
   clearTimeout(clockId);cancelAnimationFrame(tween);
   done=false;progress=0;turn=0;loaded=true;
   panel.classList.remove('complete');
-  board.innerHTML=boardViews[selected];
-  leaves=all('.minor').map((task,k)=>({task,count:0,limit:0,minutes:times[selected][k]}));
-  const order=selected?[0,2,1,3]:[0,4,1,7,3,5,2,8,6];
+  board.innerHTML=boardView;
+  leaves=all('.minor').map((task,k)=>({task,count:0,limit:0,minutes:times[k]}));
+  const order=[0,4,1,7,3,5,2,8,6];
   batches=Array.from({length:25},(_,i)=>order[i%order.length]);
   batches.forEach(k=>leaves[k].limit+=4);
   $('.event span').textContent=leaves.length+'개 업무 모두 연결됨';
-  $('.event b').textContent='API 수신';
-  all('[data-team]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.team===selected));
   paint(0);refreshValues();wires();setRunning(!still);
 }
 function complete(){
   done=true;setRunning(false);paint(100);
-  $('.event b').textContent='수신 완료';
-  $('.event span').textContent='100건 처리 · '+leaves.length+'개 업무 연결';
+  all('.mid .sig').forEach(signal=>signal.textContent='연결됨');
   panel.classList.add('complete');
 }
 function advance(){
@@ -126,9 +123,6 @@ function setRunning(on){
 function toggleRun(){if(done){resetDemo();if(!running)setRunning(true)}else setRunning(!running)}
 function motionChanged(){if(page===5&&!done)setRunning(!still)}
 runButton.onclick=toggleRun;
-all('button[data-team]').forEach(b=>b.onclick=()=>{
-  if(+b.dataset.team!==selected){selected=+b.dataset.team;resetDemo()}
-});
 function showDashboard(n){
   if(n!==5){if(loaded)setRunning(false);return}
   if(!loaded)resetDemo();
