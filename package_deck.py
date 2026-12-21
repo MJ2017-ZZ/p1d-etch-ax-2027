@@ -1,6 +1,7 @@
-"""Export an offline copy of the current deck, including the typeface and its license."""
+"""Version the online assets and export an offline copy with embedded assets."""
 from pathlib import Path
 from base64 import b64encode
+from hashlib import sha256
 import re
 
 root = Path(__file__).resolve().parent
@@ -12,7 +13,19 @@ def embed(name, mime):
     data = b64encode((root / name).read_bytes()).decode("ascii")
     return f"data:{mime};base64,{data}"
 
-html = re.sub(r'<link rel="preload" [^>]+>', "", read("index.html"))
+def revision(match):
+    name = match.group(1)
+    version = sha256(read(name).encode("utf-8")).hexdigest()[:12]
+    return name + "?v=" + version
+
+source = read("index.html")
+assets = r'(?<=")([\w.-]+\.(?:css|js))(?:\?v=[a-f0-9]+)?(?=")'
+online = re.sub(assets, revision, source)
+if online != source:
+    (root / "index.html").write_text(online, encoding="utf-8", newline="\n")
+
+html = re.sub(assets, lambda match: match.group(1), online)
+html = re.sub(r'<link rel="preload" [^>]+>', "", html)
 for css in ["deck.css", "mobile.css", "dashboard.css"]:
     html = html.replace(f'<link rel="stylesheet" href="{css}">', "<style>\n" + read(css) + "\n</style>")
 for script in ["deck.js", "board-views.js", "dashboard.js", "motion.js"]:
