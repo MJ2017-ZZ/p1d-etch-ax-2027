@@ -8,13 +8,8 @@ const times=[[10,5,8,3,15,30,20,25,40],[6,12,8,15]];
 const receiptSpeed=1.4;
 panel.style.setProperty('--receipt-speed',receiptSpeed);
 let selected=0,running=false,done=false,loaded=false,clockId,progress=0,turn=0,lit=0,leaves=[],routes=[],batches=[],tween;
-function setSkin(name){
-  $('#deck').dataset.skin=name;
-  all('button[data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===name));
-}
-setSkin('cleanroom');
-all('button[data-skin]').forEach(b=>b.onclick=()=>setSkin(b.dataset.skin));
 function paint(value){
+  wafer.dataset.progress=value;
   const n=Math.round(parts.length*value/100);
   while(lit<n){
     const d=parts[lit++];d.classList.add('live');if(!still)flash(d);
@@ -76,7 +71,7 @@ function refreshValues(){
 }
 function resetDemo(){
   clearTimeout(clockId);cancelAnimationFrame(tween);
-  wafer.dataset.progress=0;done=false;progress=0;turn=0;loaded=true;
+  done=false;progress=0;turn=0;loaded=true;
   panel.classList.remove('complete');
   board.innerHTML=boardViews[selected];
   leaves=all('.minor').map((task,k)=>({task,count:0,limit:0,minutes:times[selected][k]}));
@@ -113,7 +108,7 @@ function advance(){
     function step(now){
       const f=Math.min(1,Math.max(0,((now-t)*receiptSpeed-240)/550));
       const v=Math.round(start+4*f);
-      if(v!==Number(wafer.dataset.progress)){paint(v);wafer.dataset.progress=v}
+      if(v!==Number(wafer.dataset.progress))paint(v);
       if(f<1)tween=requestAnimationFrame(step);
     }
     tween=requestAnimationFrame(step);
@@ -126,7 +121,7 @@ function setRunning(on){
   runButton.title=runButton.textContent+' (R)';
   panel.classList.toggle('listening',on);
   if(on)clockId=setTimeout(advance,(turn?420:1050)/receiptSpeed);
-  else {cancelAnimationFrame(tween);paint(progress);wafer.dataset.progress=progress}
+  else {cancelAnimationFrame(tween);paint(progress)}
 }
 function toggleRun(){if(done){resetDemo();if(!running)setRunning(true)}else setRunning(!running)}
 function motionChanged(){if(page===5&&!done)setRunning(!still)}
